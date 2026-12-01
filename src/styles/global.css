@@ -546,13 +546,15 @@ html {
 strong, b { font-weight: 600; }
 
 /* ─── Blog post typography ───────────────────────────────────────────── */
-/* A measure of 42rem (~672px) is about 68 characters of Inter at 16px — the
-   comfortable band is 60–75. Two units were wrong before this: `ch` measures
-   Inter's zero (10.09px at 16px, so 68ch = 686px = 85 characters), and `em`
-   resolves against each element's own size, so a heading at 22px got 748px.
-   `rem` is the one unit that means the same thing for every element here. */
-.post-body > :where(p, ul, ol, blockquote, h2, h3, h4) {
-  max-width: 42rem;
+/* One measure for the whole article. A width per element meant code blocks
+   (768px) stuck out past the paragraphs (672px) on the right, which reads as a
+   broken edge rather than as emphasis. Code keeps the same column and scrolls
+   inside it when a line is longer.
+   45rem is 720px: ~76 characters of Inter at 16px, and — measured against the
+   posts themselves — the widest ASCII diagram the blog ships (84 monospace
+   characters at 13.5px) fits inside the block instead of scrolling. */
+.post-body {
+  max-width: 45rem;
 }
 
 .post-body h2 {

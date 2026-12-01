@@ -122,7 +122,7 @@ const blogPostingSchema = {
         <span>{readingTime} min read</span>
       </div>
       <h1 data-testid="post-heading" class="text-foreground font-serif font-medium tracking-tight mb-3 text-[2rem] md:text-[2.5rem] leading-[1.12] max-w-[22ch]">{post.data.title}</h1>
-      <p data-testid="post-description" class="text-foreground/70 text-base md:text-lg leading-relaxed max-w-[42rem]">{post.data.description}</p>
+      <p data-testid="post-description" class="text-foreground/70 text-base md:text-lg leading-relaxed max-w-[45rem]">{post.data.description}</p>
       {post.data.tags.length > 0 && (
         <div class="flex flex-wrap gap-2 mt-4">
           {post.data.tags.map((tag: string) => (
@@ -137,7 +137,7 @@ const blogPostingSchema = {
       )}
     </header>
 
-    <div data-testid="post-content" class="post-body max-w-none overflow-x-hidden leading-7 [&_h2]:font-semibold [&_h2]:mt-10 [&_h2]:mb-3 [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-2 [&_p]:mb-5 [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mb-1.5 [&_pre]:mb-6 [&_pre]:overflow-x-auto [&_a]:text-amber-text [&_a]:underline [&_hr]:opacity-20 [&_hr]:my-8">
+    <div data-testid="post-content" class="post-body overflow-x-hidden leading-7 [&_h2]:font-semibold [&_h2]:mt-10 [&_h2]:mb-3 [&_h3]:font-semibold [&_h3]:mt-8 [&_h3]:mb-2 [&_p]:mb-5 [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mb-1.5 [&_pre]:mb-6 [&_pre]:overflow-x-auto [&_a]:text-amber-text [&_a]:underline [&_hr]:opacity-20 [&_hr]:my-8">
       <Content />
     </div>
   </main>
