@@ -5,9 +5,12 @@ name: Preview
 # Production keeps its own path (Docker image → GHCR → SSH), so a preview can
 # never touch the live site.
 #
-# Secrets: CLOUDFLARE_API_TOKEN (needs "Cloudflare Pages: Edit") and, if the
-# account has more than one, CLOUDFLARE_ACCOUNT_ID. Without the account secret
-# the workflow asks the API for the first account the token can see.
+# Secrets: CLOUDFLARE_API_TOKEN (needs "Cloudflare Pages: Edit").
+#
+# The account id is not a secret — it appears in every dashboard URL — and the
+# token this repo already had for cache purges cannot list accounts, so the
+# value is written here as a default. CLOUDFLARE_ACCOUNT_ID overrides it if it
+# is ever added to the secrets.
 
 on:
   pull_request:
@@ -47,31 +50,17 @@ jobs:
           cp preview/_headers dist/_headers
           cp preview/_redirects dist/_redirects
 
-      - name: Resolve the Cloudflare account
-        id: cf
+      - name: Check the Cloudflare account
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          set -euo pipefail
-          ACCOUNT="${CLOUDFLARE_ACCOUNT_ID:-}"
-          if [ -z "$ACCOUNT" ]; then
-            ACCOUNT=$(curl -sf -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-              https://api.cloudflare.com/client/v4/accounts \
-              | jq -r '.result[0].id // empty')
-          fi
-          if [ -z "$ACCOUNT" ]; then
-            echo "::error::No Cloudflare account id. Add CLOUDFLARE_ACCOUNT_ID to the repo secrets."
-            exit 1
-          fi
-          echo "account=$ACCOUNT" >> "$GITHUB_OUTPUT"
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '2e3aeff16bfa9871eb047c1b64f8bc92' }}
+        run: echo "account=$CLOUDFLARE_ACCOUNT_ID"
 
       # Direct Upload projects are created once, not per deploy. Doing it here
       # keeps the first run self-contained; an existing project is left alone.
       - name: Ensure the Pages project exists
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ steps.cf.outputs.account }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '2e3aeff16bfa9871eb047c1b64f8bc92' }}
         run: |
           set -euo pipefail
           if ! npx -y wrangler@4 pages project list | grep -q "andrei-portfolio-preview"; then
@@ -82,7 +71,7 @@ jobs:
         id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ steps.cf.outputs.account }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '2e3aeff16bfa9871eb047c1b64f8bc92' }}
           # Through an environment variable, not interpolated: the branch name
           # of a pull request is chosen by whoever opens it.
           BRANCH_NAME: ${{ github.head_ref }}
