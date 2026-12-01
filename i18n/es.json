@@ -27,23 +27,17 @@
   },
   "projects": {
     "title": "Proyectos",
-    "item_1": {
+    "portfolio": {
       "name": "Este Portfolio",
       "description": "Sitio Astro bilingüe con sistema i18n propio, CI/CD self-hosted via GitHub Actions y Cloudflare Tunnel, revisiones de código con IA local en cada PR, tests de accesibilidad WCAG automatizados y despliegue con Docker, sin puertos abiertos.",
       "link": "https://github.com/andreirepo/andrei-portfolio"
     },
-    "item_2": {
-      "name": "Plataforma de Gestión de Tareas",
-      "description": "Plataforma full-stack segura en AWS, containerizada con Docker y Traefik, con CI/CD en GitHub Actions y quality gates con Playwright cubriendo flujos críticos de usuario.",
-      "link": "https://github.com/andreirepo/todo-app",
-      "demo": "https://andreirepo.com/apps/todo"
-    },
-    "item_3": {
+    "declara720": {
       "name": "declara720",
       "description": "Generador y validador del fichero del Modelo 720 (bloque de valores) que corre entero en el navegador: sin servidor, sin cuentas y sin llamadas de red, garantizado por una Content-Security-Policy. El formato de 500 caracteres se reconstruyó desde una presentación aceptada por la AEAT y se comprueba byte a byte, con 76 tests unitarios y 61 de navegador.",
       "demo": "https://declara720.com"
     },
-    "item_4": {
+    "blackjack": {
       "name": "Entrenador de Blackjack",
       "description": "Entrenador de estrategia básica que reparte manos reales de seis barajas, evalúa cada hit, stand, double y split y resalta la celda correspondiente en la tabla de estrategia. Feedback inmediato, soporte de splits, precisión de la sesión y tabla para las reglas S17/DAS, hecho con React y self-hosted detrás de Traefik.",
       "demo": "https://andreirepo.com/apps/blackjack/"

@@ -27,23 +27,17 @@
   },
   "projects": {
     "title": "Projects",
-    "item_1": {
+    "portfolio": {
       "name": "This Portfolio",
       "description": "Bilingual Astro site with a custom i18n system, self-hosted CI/CD via GitHub Actions and Cloudflare Tunnel, local AI code reviews on every PR, automated WCAG accessibility tests, and Docker deployment, with zero open ports.",
       "link": "https://github.com/andreirepo/andrei-portfolio"
     },
-    "item_2": {
-      "name": "Task Management Platform",
-      "description": "Secure full-stack platform on AWS, containerized with Docker and Traefik, with GitHub Actions CI/CD and Playwright quality gates covering critical user flows.",
-      "link": "https://github.com/andreirepo/todo-app",
-      "demo": "https://andreirepo.com/apps/todo"
-    },
-    "item_3": {
+    "declara720": {
       "name": "declara720",
       "description": "Browser-only generator and validator for the Modelo 720 fixed-width file (securities block): no server, no accounts, no network calls, enforced by a Content-Security-Policy. The 500-character record format was reconstructed from an accepted AEAT filing and checked byte for byte, with 76 unit and 61 browser tests.",
       "demo": "https://declara720.com"
     },
-    "item_4": {
+    "blackjack": {
       "name": "Blackjack Trainer",
       "description": "Basic-strategy trainer that deals real six-deck hands, grades every hit, stand, double and split, and highlights the matching cell on the strategy chart. Instant feedback, split support, session accuracy and a chart for the S17/DAS ruleset, built with React and self-hosted behind Traefik.",
       "demo": "https://andreirepo.com/apps/blackjack/"

@@ -53,37 +53,32 @@ const heroProps = {
 // shipped product with a compliance requirement (byte-exact output against an
 // accepted AEAT filing, browser-only, tested) says more about how this person
 // works than the site you are already looking at, which closes the list.
+//
+// The task platform was removed from this list in December: a generic CRUD app
+// with a login-page screenshot was the weakest of four and diluted the three
+// that carry a distinct story. It stays live and public on GitHub.
 const projects = [
   {
     // Repository is private, so the card links to the live app only.
-    name: t("projects.item_3.name"),
-    description: t("projects.item_3.description"),
-    demo: t("projects.item_3.demo"),
+    name: t("projects.declara720.name"),
+    description: t("projects.declara720.description"),
+    demo: t("projects.declara720.demo"),
     image: "/projects/declara720.webp",
-    alt: t("projects.shot_of").replace("{name}", t("projects.item_3.name")),
+    alt: t("projects.shot_of").replace("{name}", t("projects.declara720.name")),
   },
   {
-    name: t("projects.item_2.name"),
-    description: t("projects.item_2.description"),
-    link: t("projects.item_2.link"),
-    demo: t("projects.item_2.demo"),
-    image: "/projects/todo.webp",
-    alt: t("projects.shot_of").replace("{name}", t("projects.item_2.name")),
-  },
-  {
-    // Local project without a public repository, so the card links to the app.
-    name: t("projects.item_4.name"),
-    description: t("projects.item_4.description"),
-    demo: t("projects.item_4.demo"),
+    name: t("projects.blackjack.name"),
+    description: t("projects.blackjack.description"),
+    demo: t("projects.blackjack.demo"),
     image: "/projects/blackjack.webp",
-    alt: t("projects.shot_of").replace("{name}", t("projects.item_4.name")),
+    alt: t("projects.shot_of").replace("{name}", t("projects.blackjack.name")),
   },
   {
-    name: t("projects.item_1.name"),
-    description: t("projects.item_1.description"),
-    link: t("projects.item_1.link"),
+    name: t("projects.portfolio.name"),
+    description: t("projects.portfolio.description"),
+    link: t("projects.portfolio.link"),
     image: "/projects/portfolio.webp",
-    alt: t("projects.shot_of").replace("{name}", t("projects.item_1.name")),
+    alt: t("projects.shot_of").replace("{name}", t("projects.portfolio.name")),
   },
 ];
 
