@@ -546,12 +546,13 @@ html {
 strong, b { font-weight: 600; }
 
 /* ─── Blog post typography ───────────────────────────────────────────── */
-/* 34em at 16px is ~545px, about 68 characters of Inter prose. `ch` is not the
-   unit for this: Inter's zero is 10.09px at 16px, so 68ch measured 686px and
-   the text still ran to ~85 characters. Long-form text needs a shorter measure
-   than the 768px column that code blocks and tables use. */
+/* A measure of 42rem (~672px) is about 68 characters of Inter at 16px — the
+   comfortable band is 60–75. Two units were wrong before this: `ch` measures
+   Inter's zero (10.09px at 16px, so 68ch = 686px = 85 characters), and `em`
+   resolves against each element's own size, so a heading at 22px got 748px.
+   `rem` is the one unit that means the same thing for every element here. */
 .post-body > :where(p, ul, ol, blockquote, h2, h3, h4) {
-  max-width: 34em;
+  max-width: 42rem;
 }
 
 .post-body h2 {
