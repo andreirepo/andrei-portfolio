@@ -175,39 +175,38 @@ describe('Navigation E2E', () => {
   });
 
   /**
-   * The name and the portrait share one row that fills the column. The
-   * failure this pins: a 4rem name stopped at 363px and left a 277px void
-   * before a 128px portrait, which read as a badge in the corner.
+   * Two columns at desktop: who this is on the left, the face on the right,
+   * body copy across the full width below. Three previous compositions failed
+   * for measurable reasons — a lockup ending 143px short, a portrait pinned to
+   * the column edge with 190px of space before it, and a masthead avatar that
+   * made the name answer to nothing at all.
    */
-  describe('Hero — name and portrait', () => {
-    it('should fill the row: wide name, portrait on the column edge', async () => {
+  describe('Hero — portrait', () => {
+    it('should sit in its own column, level with the name and the subtitle', async () => {
       const nombre = await page.locator('#hero-heading').boundingBox();
-      const retrato = await page.locator('.avatar--lg').boundingBox();
+      const retrato = await page.locator('.avatar--xl').boundingBox();
       const columna = await page.locator('[data-testid="hero-section"]').boundingBox();
       expect(nombre).not.toBeNull();
       expect(retrato).not.toBeNull();
 
-      // The name carries most of the row on its own.
-      expect(nombre!.width).toBeGreaterThan(columna!.width * 0.6);
+      // A portrait, not a badge.
+      expect(retrato!.width).toBeGreaterThanOrEqual(180);
 
-      // The portrait closes the row at the column's right edge.
+      // Closing the column at the right edge.
       expect(Math.abs(columna!.x + columna!.width - (retrato!.x + retrato!.width))).toBeLessThanOrEqual(2);
 
-      // A breath, not a void. Below 48 the portrait crowds the name; above
-      // 200 the row reads as two unrelated things (the old layout had 277).
-      // Measured at 108 with the 5.5rem name and the 160px portrait.
-      const hueco = Math.round(retrato!.x - (nombre!.x + nombre!.width));
-      expect(hueco).toBeGreaterThan(48);
-      expect(hueco).toBeLessThan(200);
+      // It shares the name's row rather than floating above or below it.
+      expect(retrato!.y).toBeLessThan(nombre!.y + nombre!.height);
+      expect(retrato!.y + retrato!.height).toBeGreaterThan(nombre!.y);
     });
 
     it('should offer the portrait at three densities', async () => {
-      const img = page.locator('.avatar--lg img');
+      const img = page.locator('.avatar--xl img');
       const srcset = (await img.getAttribute('srcset')) ?? '';
       expect(srcset.split(',').length).toBe(3);
       expect(srcset).toContain('160w');
       expect(srcset).toContain('480w');
-      expect((await img.getAttribute('sizes')) ?? '').toContain('160px');
+      expect((await img.getAttribute('sizes')) ?? '').toContain('200px');
     });
   });
 

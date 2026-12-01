@@ -51,16 +51,18 @@
  
 :root {
   --background: oklch(98.8% 0.006 290);
-  --foreground: oklch(17% 0.018 285);
+  /* Warm charcoal, not cool black: the page is cream and amber, and a
+     blue-violet ink fought it. Lightness is unchanged, so contrast is too. */
+  --foreground: oklch(18% 0.012 70);
   
   --primary: oklch(50% 0.17 270);
   --primary-foreground: oklch(98.5% 0.004 270);
   
   --secondary: oklch(96% 0.01 285);
-  --secondary-foreground: oklch(26% 0.02 285);
+  --secondary-foreground: oklch(27% 0.016 70);
   
   --muted: oklch(94% 0.012 285);
-  --muted-foreground: oklch(48% 0.018 285);
+  --muted-foreground: oklch(46% 0.015 70);
   
   --accent: oklch(92% 0.09 85);
   --accent-foreground: oklch(24% 0.05 85);
@@ -113,17 +115,17 @@
  
 .dark {
   --background: oklch(18% 0.014 285);
-  --foreground: oklch(93% 0.015 285);
+  --foreground: oklch(94% 0.008 80);
   --code-bg: oklch(22% 0.014 285);
   
   --primary: oklch(64% 0.18 270);
   --primary-foreground: oklch(14% 0.01 270);
   
   --secondary: oklch(22% 0.016 285);
-  --secondary-foreground: oklch(94% 0.012 285);
+  --secondary-foreground: oklch(94% 0.01 80);
   
   --muted: oklch(20% 0.014 285);
-  --muted-foreground: oklch(62% 0.02 285);
+  --muted-foreground: oklch(63% 0.012 75);
   
   --accent: oklch(32% 0.09 85);
   --accent-foreground: oklch(96% 0.01 85);
@@ -277,10 +279,18 @@ html {
 /* 160px closes the name row at the column's right edge. The size only works
    because the name is 5.5rem: at 4rem it stopped at 363px and left 277px of
    empty space, so the portrait read as a badge lost in the corner. */
-.avatar--lg { width: 160px; height: 160px; }
-
-/* Smaller circle gets a smaller gap, or the ring eats the face */
+/* Masthead: 64px on a phone, 88 from the desktop layout up. It sits with the
+   availability line, so it should read as an avatar and not as a portrait —
+   which is also why it does not have to balance the name beside it. */
 .avatar--sm { width: 64px; height: 64px; outline-offset: 3px; }
+
+@media (min-width: 768px) {
+  .avatar--sm { width: 88px; height: 88px; outline-offset: 4px; }
+}
+
+/* The hero's portrait column. Big enough to read as a portrait, small enough
+   that the name is still the loudest thing in the section. */
+.avatar--xl { width: 200px; height: 200px; }
 
 /* Narrow phones: shrink the circle so the availability label still
    fits on one line beside it. */
