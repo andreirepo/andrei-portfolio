@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro-i18n-check --base en && astro build",
+    "og": "node scripts/og-card.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check-sync": "astro-i18n-check --base en",
