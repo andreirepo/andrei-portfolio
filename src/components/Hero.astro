@@ -16,7 +16,7 @@ import profile480 from "@/src/assets/profile-480.webp";
 const profileSrc = profile320.src;
 const profileSrcSet = `${profile160.src} 160w, ${profile320.src} 320w, ${profile480.src} 480w`;
 // 160 CSS on desktop, 64 on phones; the browser picks 160/320/480 from that.
-const profileSizes = "(min-width: 768px) 160px, 64px";
+const profileSizes = "(min-width: 768px) 88px, 64px";
 
 type Out = { key: string; value: string };
 
@@ -33,10 +33,8 @@ interface Props {
     ctaCalNote: Out;
     calHref: string;
     ctaResume: Out;
-    ctaLinkedin: Out;
     emailHref: string;
     resumeHref: string;
-    linkedinHref: string;
     location: Out;
 }
 
@@ -53,10 +51,8 @@ const {
     ctaCalNote,
     calHref,
     ctaResume,
-    ctaLinkedin,
     emailHref,
     resumeHref,
-    linkedinHref,
     location,
 } = Astro.props as Props;
 
@@ -64,66 +60,69 @@ const primaryBtn =
     "inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-3 text-sm font-medium text-background transition-colors duration-200 hover:bg-foreground/90 active:scale-[0.98]";
 const ghostBtn =
     "inline-flex items-center gap-2 rounded-md border border-border px-4 py-3 text-sm font-medium text-foreground/80 transition-colors duration-200 hover:border-amber-accent/60 hover:text-foreground active:scale-[0.98]";
-const linkBtn =
-    "inline-flex items-center gap-1.5 px-1.5 py-3 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground";
 ---
 
 <section data-testid="hero-section" id={name} class="pt-24 md:pt-32 pb-10 md:pb-14">
-    <div class="flex items-center gap-3 md:gap-4">
-        <p class="hero-eyebrow hero-animate">
-            <span class="hero-dot" aria-hidden="true"></span>
-            <I18NDebug key={availability.key}>{availability.value}</I18NDebug>
-        </p>
+    {/* Two columns at desktop: who this is on the left, the face on the right.
+        The portrait is a column, not an ornament that has to be balanced by
+        the name, and the body copy below uses the full width. On a phone the
+        same face rides with the availability line at 64px. */}
+    <div class="md:grid md:grid-cols-[minmax(0,1fr)_200px] md:gap-10 md:items-start">
+        <div>
+            <div class="flex items-center gap-3 md:gap-4">
+                <p class="hero-eyebrow hero-animate">
+                    <span class="hero-dot" aria-hidden="true"></span>
+                    <I18NDebug key={availability.key}>{availability.value}</I18NDebug>
+                </p>
 
-        <div class="avatar avatar--sm md:hidden ml-auto hero-animate">
+                <div class="avatar avatar--sm md:hidden ml-auto hero-animate">
+                    <img
+                        src={profileSrc}
+                        srcset={profileSrcSet}
+                        sizes={profileSizes}
+                        width="64"
+                        height="64"
+                        alt=""
+                        loading="eager"
+                        decoding="async"
+                    />
+                </div>
+            </div>
+
+            <h1
+                data-testid="hero-heading"
+                id="hero-heading"
+                class="mt-3 md:mt-4 font-serif font-medium text-[2.75rem] md:text-[clamp(4.5rem,min(5.2vw,7.6vh),5.5rem)] leading-[1] tracking-tight text-foreground hero-animate"
+            >
+                {name}
+            </h1>
+
+            <p class="mt-5 text-lg md:text-xl font-medium tracking-tight hero-animate-delay-1">
+                <I18NDebug key={title.key}>{title.value}</I18NDebug>
+                <span class="mx-2 text-amber-text md:hidden" aria-hidden="true">·</span>
+                {/* In the 528px column the separator is a better break than
+                    mid-phrase: the detail gets its own line instead of
+                    stranding "engineering". */}
+                <br class="hidden md:block" />
+                <span class="font-normal text-muted-foreground">
+                    <I18NDebug key={roleDetail.key}>{roleDetail.value}</I18NDebug>
+                </span>
+            </p>
+        </div>
+
+        <div class="avatar avatar--xl hidden md:block hero-animate">
             <img
                 src={profileSrc}
                 srcset={profileSrcSet}
-                sizes={profileSizes}
-                width="64"
-                height="64"
+                sizes="200px"
+                width="200"
+                height="200"
                 alt=""
                 loading="eager"
                 decoding="async"
             />
         </div>
     </div>
-
-    {/* The name and the portrait share one row that fills the column: at 4rem
-        the name stopped at 363px and left 277px of empty space before the
-        portrait, which read as distance. At 5.5rem it is 500px wide, the
-        portrait closes the row at the column's right edge, and the two are
-        read as one block. */}
-    <div class="mt-4 md:mt-5 flex flex-wrap items-center justify-between gap-6">
-        <h1
-            data-testid="hero-heading"
-            id="hero-heading"
-            class="font-serif font-medium text-[2.75rem] md:text-[5.5rem] leading-[1] tracking-tight text-foreground hero-animate"
-        >
-            {name}
-        </h1>
-
-        <div class="avatar avatar--lg hidden md:block hero-animate">
-            <img
-                src={profileSrc}
-                srcset={profileSrcSet}
-                sizes={profileSizes}
-                width="160"
-                height="160"
-                alt=""
-                loading="eager"
-                decoding="async"
-            />
-        </div>
-    </div>
-
-    <p class="mt-5 text-lg md:text-xl font-medium tracking-tight hero-animate-delay-1">
-        <I18NDebug key={title.key}>{title.value}</I18NDebug>
-        <span class="mx-2 text-amber-text" aria-hidden="true">·</span>
-        <span class="font-normal text-muted-foreground">
-            <I18NDebug key={roleDetail.key}>{roleDetail.value}</I18NDebug>
-        </span>
-    </p>
 
     <p class="mt-5 max-w-[56ch] text-base md:text-lg leading-relaxed text-foreground/80 hero-animate-delay-2">
         <I18NDebug key={pitch.key}>{pitch.value}</I18NDebug>{' '}
@@ -179,35 +178,23 @@ const linkBtn =
         <!--email_off--><a data-testid="hero-cta-email" href={emailHref} class={ghostBtn}>
             <I18NDebug key={ctaEmail.key}>{ctaEmail.value}</I18NDebug>
         </a><!--/email_off-->
+    </div>
+
+    {/* Two actions, not four. The CV is the document behind the conversation,
+        not a third button: it rides on the line that already explains the
+        call, and LinkedIn lives in the footer with the rest of the profiles. */}
+    <p class="mt-3 text-xs text-muted-foreground hero-animate-delay-4 leading-relaxed">
+        <I18NDebug key={ctaCalNote.key}>{ctaCalNote.value}</I18NDebug>
+        <span aria-hidden="true"> · </span>
         <a
             href={resumeHref}
             target="_blank"
             rel="noopener noreferrer"
             onclick="window.umami?.track('Resume Download')"
-            class={ghostBtn}
+            class="underline decoration-border underline-offset-2 transition-colors duration-200 hover:text-amber-text hover:decoration-amber-accent"
         >
-            <I18NDebug key={ctaResume.key}>{ctaResume.value}</I18NDebug>
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 5v14" />
-                <path d="m19 12-7 7-7-7" />
-            </svg>
+            <I18NDebug key={ctaResume.key}>{ctaResume.value}</I18NDebug> ↓
         </a>
-        <a
-            href={linkedinHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class={linkBtn}
-        >
-            <I18NDebug key={ctaLinkedin.key}>{ctaLinkedin.value}</I18NDebug>
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M7 7h10v10" />
-            </svg>
-        </a>
-    </div>
-
-    <p class="mt-3 text-xs text-muted-foreground hero-animate-delay-4 leading-relaxed">
-        <I18NDebug key={ctaCalNote.key}>{ctaCalNote.value}</I18NDebug>
     </p>
 
     <p class="mt-4 font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-muted-foreground hero-animate-delay-4">
