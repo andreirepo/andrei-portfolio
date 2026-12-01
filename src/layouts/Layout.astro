@@ -1,6 +1,10 @@
 ---
 import { PageMetadata } from "@/src/components/hybrid-astro-ui/page-metadata";
-import OGImage from "@/src/assets/og-card.png"
+import OGImage from "@/src/assets/og-card.png";
+// The two faces that paint above the fold: the 5.5rem name and body copy.
+// Without a preload they swap from Georgia mid-render, which reflows the page.
+import fraunces500 from "@fontsource/fraunces/files/fraunces-latin-500-normal.woff2?url";
+import inter400 from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
 
 interface Props {
 	title: string;
@@ -89,6 +93,11 @@ const pageSchema = schema
 <!doctype html>
 <html lang={locale}>
 	<head>
+		<link rel="preload" href={fraunces500} as="font" type="font/woff2" crossorigin="anonymous" />
+		<link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin="anonymous" />
+		<!-- Mobile browser chrome follows the theme, not the OS preference -->
+		<meta name="theme-color" id="theme-color" content="#fbfaff" />
+
 		<!-- Blocking theme script: must run before render to avoid flash -->
 		<script is:inline>
 			(function() {
@@ -96,6 +105,8 @@ const pageSchema = schema
 				var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 				var isDark = stored === 'light' ? false : stored === 'dark' ? true : prefersDark !== undefined ? prefersDark : true;
 				if (isDark) document.documentElement.classList.add('dark');
+				document.getElementById('theme-color')
+					?.setAttribute('content', isDark ? '#111118' : '#fbfaff');
 			})();
 		</script>
 

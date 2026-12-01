@@ -17,7 +17,7 @@ interface Props {
 const { title, projects } = Astro.props as Props;
 ---
 
-<section data-testid="projects-section" id={title.value.toLowerCase()} class="scroll-mt-24 mt-12 md:mt-16 section-fade-in">
+<section data-testid="projects-section" id={title.value.toLowerCase()} class="scroll-mt-24 mt-10 md:mt-12 section-fade-in">
     <div class="section-head">
         <h2>{title.value}</h2>
     </div>
@@ -79,7 +79,7 @@ const { title, projects } = Astro.props as Props;
                             </a>
                         )}
                     </div>
-                    <p class="text-foreground/60 text-body leading-relaxed">
+                    <p class="text-foreground/70 text-body leading-relaxed">
                         {project.description}
                     </p>
                     </div>
