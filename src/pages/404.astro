@@ -1,20 +1,60 @@
 ---
 import Layout from "@/src/layouts/Layout.astro";
+import Header from "@/src/components/Header.astro";
+import Footer from "@/src/components/Footer.astro";
+import { useI18n } from "@ariaskit/astro-i18n";
+import { type LocaleSchema } from "@/src/types";
+import { buildNav, buildFooter } from "@/src/lib/page-helpers";
+
+/**
+ * The 404 used to be a full-screen block with no header, no footer, a 60px
+ * sans-serif "404" and a 12px link — the only page on the site without its
+ * chrome and without the display face. It now keeps the header (so there is
+ * always a way out) and the same type scale as the rest.
+ */
+const { t, locale } = useI18n<LocaleSchema>({ ssg: { astro: Astro } });
+const nav = buildNav(t, locale);
+const footerContent = buildFooter(t);
 ---
 
 <Layout
-  locale="en"
-  title="Page Not Found - Andrei Repo"
+  locale={locale}
+  title="Page Not Found – Andrei Repo"
   description="The page you're looking for doesn't exist."
+  robots="noindex"
 >
-  <main id="main-content" class="min-h-screen flex flex-col items-center justify-center text-center px-5">
-    <h1 class="text-6xl font-semibold mb-4">404</h1>
-    <p class="text-muted-foreground mb-8">Page not found</p>
-    <a 
-      href="/" 
-      class="text-xs text-amber-text hover:text-foreground transition-colors duration-200"
-    >
-      Return home
-    </a>
+  <Header
+    nav={nav}
+    locales={["en", "es"]}
+    currentLocale={locale}
+    name="Andrei Repo"
+    currentPath={Astro.url.pathname}
+  />
+
+  <main id="main-content" class="flex-1 flex flex-col justify-center pt-24 md:pt-32 pb-10">
+    <p class="hero-eyebrow">
+      <span class="hero-dot" aria-hidden="true"></span>
+      Error 404
+    </p>
+
+    <h1 class="mt-4 font-serif font-medium text-[2.75rem] md:text-[4rem] leading-[1] tracking-tight text-foreground">
+      This page does not exist
+    </h1>
+
+    <p class="mt-5 max-w-[34em] text-base md:text-lg leading-relaxed text-foreground/70">
+      The address may be mistyped, or the post may have moved. Both sections of the
+      site are one click away.
+    </p>
+
+    <div class="mt-6 flex flex-wrap items-center gap-2.5">
+      <a href="/en/" class="inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-3 text-sm font-medium text-background transition-colors duration-200 hover:bg-foreground/90 active:scale-[0.98]">
+        Home
+      </a>
+      <a href="/en/blog/" class="inline-flex items-center gap-2 rounded-md border border-border px-4 py-3 text-sm font-medium text-foreground/80 transition-colors duration-200 hover:border-amber-accent/60 hover:text-foreground active:scale-[0.98]">
+        Writing
+      </a>
+    </div>
   </main>
+
+  <Footer {...footerContent} />
 </Layout>

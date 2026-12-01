@@ -11,10 +11,21 @@ export default defineConfig({
 
   markdown: {
     shikiConfig: {
-      // github-dark's comment colour (#6a737d) only reaches 3.05:1 on its own
-      // background; github-dark-default is the same family with every visible
-      // token at 6.15:1 or better.
-      theme: 'github-dark-default',
+      // Two themes, so a code block follows the page instead of putting a
+      // GitHub-dark slab inside a cream article. `defaultColor: false` makes
+      // Shiki emit --shiki-light/--shiki-dark custom properties and leaves the
+      // colour choice to CSS (see .astro-code in global.css).
+      //
+      // Both themes are chosen for contrast, not for taste: github-dark's
+      // comment colour (#6a737d) only reaches 3.05:1 on its own background, and
+      // github-light's uses that same grey, which fails on a warm surface.
+      // github-light-high-contrast / github-dark-default keep every visible
+      // token above 4.5:1.
+      themes: { light: 'github-light-high-contrast', dark: 'github-dark-default' },
+      defaultColor: false,
+      // Wrapping was tried and reverted: it turns an ASCII diagram (arrows
+      // positioned with spaces) into noise. Code blocks scroll sideways on a
+      // phone instead, which readers of code expect.
     },
   },
 

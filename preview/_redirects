@@ -1,0 +1,3 @@
+# Cloudflare Pages has no nginx: the redirect the production server does with
+# `location = /` has to be spelled out here.
+/    /en/    301

@@ -173,6 +173,8 @@ const navLinkClass = cls(
     const isDark = stored ? stored === 'dark' : (stored === null ? prefersDark ?? true : false);
 
     function applyTheme(dark: boolean) {
+      document.getElementById('theme-color')
+        ?.setAttribute('content', dark ? '#111118' : '#fbfaff');
       if (dark) {
         html.classList.add('dark');
         sunIcon!.classList.remove('hidden');

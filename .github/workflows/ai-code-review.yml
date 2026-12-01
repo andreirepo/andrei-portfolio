@@ -52,8 +52,16 @@ jobs:
         # Runs on every push, not just the first: with the old condition a
         # review that already existed made this step — and therefore the
         # review and the "update comment" branch — permanently unreachable.
+        #
+        # LMSTUDIO_TOKEN is optional: newer LM Studio builds can require an API
+        # key, and without it every request answers 401 and the review is
+        # silently skipped as "offline".
+        env:
+          LMSTUDIO_TOKEN: ${{ secrets.LMSTUDIO_TOKEN }}
         run: |
-          if curl -sf --max-time 5 ${{ secrets.LMSTUDIO_URL }}/v1/models > /dev/null 2>&1; then
+          AUTH=()
+          if [ -n "${LMSTUDIO_TOKEN}" ]; then AUTH=(-H "Authorization: Bearer ${LMSTUDIO_TOKEN}"); fi
+          if curl -sf --max-time 5 "${AUTH[@]}" ${{ secrets.LMSTUDIO_URL }}/v1/models > /dev/null 2>&1; then
             echo "available=true" >> $GITHUB_OUTPUT
             echo "LM Studio is available"
           else
@@ -73,6 +81,8 @@ jobs:
       - name: Run AI code review
         id: ai-review
         if: steps.lmstudio-check.outputs.available == 'true' && steps.diff.outputs.diff_size != '0'
+        env:
+          LMSTUDIO_TOKEN: ${{ secrets.LMSTUDIO_TOKEN }}
         run: |
           DIFF=$(cat /tmp/pr_diff.txt)
 
