@@ -14,7 +14,7 @@ import Hero from "@/src/components/Hero.astro";
 import Projects from "@/src/components/Projects.astro";
 import LatestPosts from "@/src/components/LatestPosts.astro";
 import Footer from "@/src/components/Footer.astro";
-import { buildNav, buildFooter, RESUME_HREF } from "@/src/lib/page-helpers";
+import { buildNav, buildFooter } from "@/src/lib/page-helpers";
 
 const { t, locale } = useI18n<LocaleSchema>({
   ssg: {
@@ -41,10 +41,8 @@ const heroProps = {
   ctaCal: { key: "hero.cta_cal", value: t("hero.cta_cal") },
   ctaCalNote: { key: "hero.cta_cal_note", value: t("hero.cta_cal_note") },
   calHref: t("contact.cal_url"),
-  ctaResume: { key: "hero.cta_resume", value: t("hero.cta_resume") },
   location: { key: "hero.location", value: t("hero.location") },
   emailHref: t("contact.email_url"),
-  resumeHref: RESUME_HREF,
 };
 
 // Order is editorial: the lead card is the one most recruiters will read. A
