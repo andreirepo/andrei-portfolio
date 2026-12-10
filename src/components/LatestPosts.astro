@@ -25,7 +25,9 @@ let posts = await getCollection("blog", ({ id, data }) =>
   id.startsWith(`${lang}/`) && !data.draft
 );
 
+let fellBack = false;
 if (posts.length === 0 && lang !== "en") {
+  fellBack = true;
   posts = await getCollection("blog", ({ id, data }) =>
     id.startsWith("en/") && !data.draft
   );
@@ -40,7 +42,7 @@ const latest = posts.slice(0, limit);
     <div class="section-head">
       <h2>
         {title}
-        {note && <span class="block mt-1 font-sans text-xs font-normal text-muted-foreground">{note}</span>}
+        {note && fellBack && <span class="block mt-1 font-sans text-xs font-normal text-muted-foreground">{note}</span>}
       </h2>
       <a
         data-testid="see-all-posts-link"

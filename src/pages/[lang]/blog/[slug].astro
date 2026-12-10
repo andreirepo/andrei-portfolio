@@ -34,6 +34,9 @@ const nav = buildNav(t, locale);
 const footerContent = buildFooter(t);
 
 const slug = post.id.replace(/^(en|es)\//, "").replace(/\.md$/, "");
+// Past ~46 characters the 14-character brand suffix pushes the <title> past
+// what Google shows, so long post titles go without it.
+
 // Trailing slashes throughout: these are the same strings the canonical and
 // hreflang tags emit, and a mismatch between them is a real hreflang error.
 const postUrl = `https://andreirepo.com/${locale}/blog/${slug}/`;
@@ -69,7 +72,7 @@ const blogPostingSchema = {
 
 <Layout
   locale={locale}
-  title={`${post.data.title} – Andrei Repo`}
+  title={post.data.title.length > 46 ? post.data.title : `${post.data.title} – Andrei Repo`}
   description={post.data.description}
   ogType="article"
   alternateLinks={alternate}

@@ -1,6 +1,6 @@
 ---
 title: "Fixing 40+ WCAG Contrast Violations with axe-core and Property-Based Testing"
-description: "How I found, verified, and permanently prevented color contrast accessibility failures on this portfolio using axe-core, fast-check, and a CI pipeline that blocks regressions automatically."
+description: "How I found, verified and permanently prevented colour contrast failures on this portfolio with axe-core, fast-check and a CI gate."
 pubDate: 2026-04-28
 author: "Andrei Repo"
 tags: ["accessibility", "testing", "axe-core", "ci-cd", "tailwindcss"]

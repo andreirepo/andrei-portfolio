@@ -1,6 +1,6 @@
 ---
 title: "From Two Runner Containers to Ephemeral Pods: Actions Runner Controller on a 4-Core Homelab"
-description: "Replacing two always-on GitHub runner containers (and the personal access token in their environment) with ephemeral pods on k3s. Measured on a 4-core Proxmox host, including the two addresses the migration broke."
+description: "Replacing two always-on GitHub runners (and the token in their environment) with ephemeral pods on k3s, measured on a 4-core Proxmox host."
 pubDate: 2026-11-05
 author: "Andrei Repo"
 tags: ["github-actions", "arc", "k3s", "kubernetes", "self-hosted", "devops"]

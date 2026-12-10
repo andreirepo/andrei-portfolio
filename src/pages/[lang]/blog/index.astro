@@ -16,12 +16,15 @@ import { buildNav, buildFooter } from "@/src/lib/page-helpers";
 const { lang } = Astro.params;
 const { t, locale } = useI18n<LocaleSchema>({ ssg: { astro: Astro } });
 
-// Fetch posts for current locale; fall back to English if none
+// Fetch posts for current locale; fall back to English if none. The note that
+// says "the posts are in English" is only true when that fallback fired.
 let posts = await getCollection("blog", ({ id, data }) =>
   id.startsWith(`${lang}/`) && !data.draft
 );
 
+let fellBack = false;
 if (posts.length === 0 && lang !== "en") {
+  fellBack = true;
   posts = await getCollection("blog", ({ id, data }) =>
     id.startsWith("en/") && !data.draft
   );
@@ -54,7 +57,7 @@ const footerContent = buildFooter(t);
         {t("blog.title")}
       </h1>
     </div>
-    {lang !== "en" && (
+    {fellBack && (
       <p class="mb-6 text-xs text-muted-foreground">{t("blog.language_note")}</p>
     )}
 

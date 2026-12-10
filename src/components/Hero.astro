@@ -156,7 +156,9 @@ const ghostBtn =
         }
     </ul>
 
-    <div class="mt-6 flex flex-wrap items-center gap-2.5 hero-animate-delay-4">
+    {/* No entrance animation on the actions: a fade keeps the primary
+        button under 4.5:1 for the 1.2s it runs. */}
+    <div class="mt-6 flex flex-wrap items-center gap-2.5">
         {/* A scheduler is a lower-friction action than composing an email,
             so it gets the primary treatment and the inbox goes second. */}
         <a
@@ -191,7 +193,7 @@ const ghostBtn =
             target="_blank"
             rel="noopener noreferrer"
             onclick="window.umami?.track('Resume Download')"
-            class="underline decoration-border underline-offset-2 transition-colors duration-200 hover:text-amber-text hover:decoration-amber-accent"
+            class="inline-block py-1 underline decoration-border underline-offset-2 transition-colors duration-200 hover:text-amber-text hover:decoration-amber-accent"
         >
             <I18NDebug key={ctaResume.key}>{ctaResume.value}</I18NDebug> ↓
         </a>
