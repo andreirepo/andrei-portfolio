@@ -1,6 +1,6 @@
 ---
 title: "Local AI Code Reviews on GitHub PRs with LM Studio and GitHub Actions"
-description: "How I set up automated PR code reviews using a locally running Qwen2.5 Coder model via LM Studio, Tailscale, and a self-hosted GitHub Actions runner, with a graceful fallback when the PC is off."
+description: "Automated PR reviews with a local Qwen model in LM Studio, Tailscale and a self-hosted runner, with a fallback when the PC is off."
 pubDate: 2025-04-12
 author: "Andrei Repo"
 tags: ["github-actions", "ai", "lm-studio", "tailscale", "self-hosted", "devops"]

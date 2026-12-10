@@ -1,6 +1,6 @@
 ---
-title: "Building an AI Agent Layer for E2E Test Automation"
-description: "How I structured a knowledge-driven AI agent setup using Cline that lets any developer generate, debug, and maintain E2E tests with minimal domain knowledge, by encoding team patterns into machine-readable files."
+title: "Una capa de agentes de IA para automatizar tests E2E"
+description: "Cómo un agente de IA con Cline permite que cualquiera del equipo genere, depure y mantenga tests E2E con poco conocimiento del dominio."
 pubDate: 2026-05-20
 author: "Andrei Repo"
 tags: ["testing", "ai", "automation", "webdriverio", "typescript", "cline"]

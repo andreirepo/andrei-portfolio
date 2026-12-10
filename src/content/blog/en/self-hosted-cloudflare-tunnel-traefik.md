@@ -1,6 +1,6 @@
 ---
 title: "Self-Hosting Without Opening Ports: Cloudflare Tunnel + Traefik"
-description: "How I serve this portfolio and other services from a Lenovo mini PC in my living room: no open ports, no static IP, automatic HTTPS and Cloudflare's DDoS protection."
+description: "Serving this portfolio and other services from a Lenovo mini PC: no open ports, no static IP, automatic HTTPS and Cloudflare protection."
 pubDate: 2025-03-28
 author: "Andrei Repo"
 tags: ["cloudflare", "traefik", "docker", "self-hosted", "networking"]

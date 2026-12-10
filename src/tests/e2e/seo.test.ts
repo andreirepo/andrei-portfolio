@@ -151,6 +151,9 @@ describe('Discoverability', () => {
 
       const redirected: string[] = [];
       for (const href of hrefs) {
+        // /apps/ is served by its own container behind Traefik, not by this
+        // Astro build, so the preview can only answer 404 for it.
+        if (href.startsWith('/apps/')) continue;
         const res = await fetch(`${BASE_URL}${href}`, { redirect: 'manual' });
         // A 301 here is the /en -> /en/ hop. Behind Traefik that hop is issued
         // as http:// (nginx has no idea TLS ended upstream), and a prefetch
