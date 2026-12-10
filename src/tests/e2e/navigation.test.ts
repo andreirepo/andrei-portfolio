@@ -166,11 +166,16 @@ describe('Navigation E2E', () => {
       expect(Math.round(ultimo!.x + ultimo!.width)).toBeLessThan(Math.round(controles!.x));
     });
 
-    it('should keep the résumé reachable from the footer', async () => {
+    it('should keep the résumé reachable from the footer where the header cannot', async () => {
       const resume = page.locator('[data-testid="footer-resume"]');
       expect(await resume.count()).toBe(1);
       expect(await resume.getAttribute('href')).toContain('Resume.pdf');
       expect(await resume.getAttribute('target')).toBe('_blank');
+
+      // Hidden on desktop (the header chip carries it), visible on a phone.
+      expect(await resume.isVisible()).toBe(false);
+      await page.setViewportSize({ width: 390, height: 844 });
+      expect(await resume.isVisible()).toBe(true);
     });
   });
 
